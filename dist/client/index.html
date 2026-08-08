@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title>ダイアログ</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <section>
+        <hgroup>
+          <h1>ダイアログオープナー</h1>
+          <p>ダイアログを開く速度で競い合おう</p>
+        </hgroup>
+
+        <form id="nickname-form">
+          <label class="nickname-input">
+            <span>ニックネームを入力してください</span>
+            <input type="text" name="nickname" required />
+          </label>
+          <button type="submit">ゲームスタート</button>
+        </form>
+
+        <div class="game-container">
+          <div class="player-state">
+            <p id="nickname-output"></p>さんが挑戦中！
+
+            <div class="time-container">
+              <span id="time">0</span> 秒
+            </div>
+          </div>
+
+          <div class="dialog-container">
+            <button command="show-modal" commandfor="dialog-1">ダイアログ1を開く</button>
+            <dialog id="dialog-1">
+              <p>ダイアログ1</p>
+              <button command="show-modal" commandfor="dialog-2">ダイアログ2を開く</button>
+              <dialog id="dialog-2">
+                <p>ダイアログ2</p>
+                <button command="show-modal" commandfor="dialog-3">ダイアログ3を開く</button>
+                <dialog id="dialog-3">
+                  <p>ダイアログ3</p>
+                  <button command="show-modal" commandfor="dialog-4">ダイアログ4を開く</button>
+                  <dialog id="dialog-4">
+                    <p>ダイアログ4</p>
+                    <button command="close-modal">閉じる</button>
+                    <button command="show-modal" commandfor="dialog-5">ダイアログ5を開く</button>
+                    <dialog id="dialog-5">
+                      <p>ダイアログ5</p>
+                      <button command="close-modal">閉じる</button>
+                      <button command="close-modal">閉じる</button>
+                      <button command="show-modal" commandfor="dialog-6">ダイアログ6を開く</button>
+                      <dialog id="dialog-6">
+                        <button command="show-modal" commandfor="dialog-7">ダイアログ7を開く</button>
+                        <p>ダイアログ6</p>
+                        <button command="close-modal">閉じる</button>
+                        <dialog id="dialog-7">
+                          <p>ダイアログ7</p>
+                          <div class="button-trap">
+                            <span>閉じる</span>
+                            <button command="show-modal" commandfor="dialog-8">ダイアログ8を開く</button>
+                            <dialog id="dialog-8">
+                              <p>ダイアログ8</p>
+                              <div class="button-trap">
+                                <span>閉じる</span>
+                                <button class="button-transparent" command="show-modal" commandfor="dialog-9">ダイアログ9を開く</button>
+                                <dialog id="dialog-9">
+                                  <p>ダイアログ9</p>
+                                  <div class="button-trap">
+                                    <span>閉じる</span>
+                                    <button class="button-transparent" command="show-modal" commandfor="dialog-10">ダイアログ10を開く</button>
+                                    <dialog id="dialog-10">
+                                      <p>ダイアログ10</p>
+                                      <p>全ダイアログのオープンおめでとう!</p>
+                                      <p id="result-message" aria-live="polite"></p>
+                                      <button
+                                        type="button"
+                                        id="share-on-x"
+                                        hidden
+                                      >
+                                        Xで結果をシェア
+                                      </button>
+                                    </dialog>
+                                  </div>
+                                </dialog>
+                              </div>
+                            </dialog>
+                          </div>
+                        </dialog>
+                      </dialog>
+                    </dialog>
+                  </dialog>
+                </dialog>
+              </dialog>
+            </dialog>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
